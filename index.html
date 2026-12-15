@@ -319,10 +319,26 @@ var fbConfig=load(LS_FB,null);
 var fbApp=null, fbDb=null, fbAuth=null, fbEnabled=false, fbUnsubs=[];
 function fillFirebaseUI(){try{document.getElementById('fbConfig').value=fbConfig?JSON.stringify(fbConfig,null,2):'';}catch(e){} updateFbStatus();}
 function updateFbStatus(){var el=document.getElementById('fbStatus'); if(!el) return; el.textContent = fbEnabled ? 'Status: ✅ Firebase AKTIF - Project: '+(fbConfig.projectId||'')+' - Data live dari Firestore untuk semua pengunjung.' : 'Status: ⚪ Belum aktif (mode localStorage) - Isi config di bawah untuk aktifkan live sync.';}
+function parseFirebaseConfig(raw){
+  var s=raw.trim();
+  // Buang baris import / const app / analytics / komentar
+  s=s.replace(/\/\/.*$/gm,'');
+  s=s.replace(/import[^;\n]*[;\n]/g,'');
+  // Ambil dari { pertama sampai } terakhir
+  var a=s.indexOf('{'); var b=s.lastIndexOf('}');
+  if(a>-1 && b>a) s=s.slice(a,b+1);
+  // Coba JSON murni dulu
+  try{ return JSON.parse(s); }catch(e){}
+  // Kalau gagal, coba sebagai objek JS (kunci tanpa kutip, kayak yang dikasih Firebase Console)
+  try{ return (new Function('return ('+s+')'))(); }catch(e2){ throw e2; }
+}
 function saveFirebaseConfig(){
   var raw=document.getElementById('fbConfig').value.trim();
-  try{var cfg=JSON.parse(raw); if(!cfg.apiKey||!cfg.projectId){alert('Config tidak lengkap. Harus ada apiKey & projectId.');return;} fbConfig=cfg; save(LS_FB,cfg); initFirebase(); document.getElementById('fbMsg').textContent='Config tersimpan. Menghubungkan...';}
-  catch(e){alert('JSON tidak valid. Copy persis dari Firebase Console.');}
+  try{
+    var cfg=parseFirebaseConfig(raw);
+    if(!cfg.apiKey||!cfg.projectId){alert('Config tidak lengkap. Harus ada apiKey & projectId. Coba copy ulang dari Firebase Console.');return;}
+    fbConfig=cfg; save(LS_FB,cfg); initFirebase(); document.getElementById('fbMsg').textContent='Config tersimpan. Menghubungkan...';
+  }catch(e){alert('Config belum kebaca. Coba cara 2 di bawah: copy cuma dari { sampai } aja, jangan ikut const / import-nya. Error: '+e.message);}
 }
 function disableFirebase(){ fbEnabled=false; fbConfig=null; save(LS_FB,null); try{fbUnsubs.forEach(function(u){u()});}catch(e){} fbUnsubs=[]; updateFbStatus(); document.getElementById('fbMsg').textContent='Firebase dimatikan. Kembali ke localStorage.'; applySettings(); renderApps(); renderBlog();}
 function initFirebase(){
