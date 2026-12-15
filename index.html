@@ -2286,15 +2286,18 @@ details summary::-webkit-details-marker{
 }
 </style>
 
-<style id="tensei-admin-tools-css">
-#tensei-admin-tools{margin:16px 0;background:#151523;border:1px solid #2d2d44;border-radius:16px;padding:16px}
-#tensei-admin-tools .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-#tensei-admin-tools .tabs button{padding:9px 14px;border-radius:999px;border:1px solid #2d2d44;background:#0f0f1c;color:#fff;cursor:pointer}
-#tensei-admin-tools .tabs button.active{background:#fff;color:#000;font-weight:700}
-.fb-badge{display:inline-block;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
-.fb-ok{background:#dcfce7;color:#166534}
-.fb-no{background:#fee2e2;color:#991b1b}
-.fb-wait{background:#fef3c7;color:#92400e}
+<style id="ts-admin-fix-css">
+#ts-admin-tools{display:block;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;margin:16px 0;color:#fff}
+#ts-admin-tools h3{margin:0;font-size:16px;font-weight:700}
+#ts-admin-tools .ts-admin-sub{font-size:13px;opacity:.75;margin:6px 0 0}
+#ts-admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+#ts-admin-tabs button{padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:13px;font-weight:600;cursor:pointer}
+#ts-admin-tabs button.active{background:#fff;color:#000}
+#ts-fb-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-top:12px}
+#ts-fb-badge.ok{background:#dcfce7;color:#166534}
+#ts-fb-badge.no{background:#fee2e2;color:#991b1b}
+#ts-fb-badge.wait{background:#fef3c7;color:#92400e}
+#ts-fb-detail{font-size:12px;opacity:.75;margin-top:6px}
 </style>
 </head>
 <body>
@@ -2318,7 +2321,7 @@ ${ae}`)}`;return a("div",{className:"mx-auto max-w-5xl",children:[i("h1",{classN
   <script type="application/json" data-clippy-inline-media-manifest="1">{"version":1,"slots":[]}</script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <style>
-#ts-extra-btns{position:fixed;right:12px;bottom:12px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+#ts-extra-btns{display:none!important;visibility:hidden!important;position:absolute!important;left:-9999px!important;top:-9999px!important;width:0!important;height:0!important;overflow:hidden!important}
 #ts-extra-btns button{background:#111827;color:#fff;border:1px solid #374151;padding:10px 14px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer}
 #ts-extra-modal{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
 #ts-extra-modal.open{display:flex}
@@ -2332,11 +2335,7 @@ ${ae}`)}`;return a("div",{className:"mx-auto max-w-5xl",children:[i("h1",{classN
 #ts-extra-blog-item{border:1px solid #e5e7eb;border-radius:12px;padding:12px;margin-top:10px}
 #ts-ad-slot{background:#f9fafb;border:1px dashed #d1d5db;border-radius:12px;padding:12px;text-align:center;font-size:12px;color:#6b7280;margin:16px auto;max-width:1100px}
 </style>
-<div id="ts-extra-btns">
-<button onclick="tsOpen('firebase')">Firebase</button>
-<button onclick="tsOpen('adsense')">Kode AdSense</button>
-<button onclick="tsOpen('blog')">Edit Blog</button>
-</div>
+<!-- Tombol melayang DIHAPUS - sekarang semua menu ada di dalam Admin saja -->
 <div id="ts-extra-modal" onclick="if(event.target===this) tsClose()"><div id="ts-extra-card"></div></div>
 <script>
 (function(){
@@ -2390,115 +2389,93 @@ setTimeout(function(){ var blogs=load(LS_BLOG,[]); if(!blogs.length) return; var
 </script>
 
 <script>
-// --- PINDAHKAN MENU KE DALAM ADMIN ---
 (function(){
-  function getFbStatus(){
+  function fbStatus(){
     try{
-      var cfg = JSON.parse(localStorage.getItem('tensei_firebase_cfg')||'null');
-      if(!cfg) return {ok:false, text:'Tidak Terhubung', detail:'Belum ada config Firebase. Paste config di bawah untuk menyambungkan.'};
-      if(window.firebase && firebase.apps && firebase.apps.length) return {ok:true, text:'Terhubung', detail:'Project: '+(cfg.projectId||'-')+' - Data blog tersimpan ke Firestore.'};
-      return {ok:false, text:'Tidak Terhubung', detail:'Config tersimpan ('+(cfg.projectId||'-')+') tapi belum tersambung. Klik Simpan & Sambungkan.'};
-    }catch(e){ return {ok:false, text:'Tidak Terhubung', detail:'Config rusak. Paste ulang.'}; }
+      var raw = localStorage.getItem('tensei_firebase_config_v1');
+      var cfg = raw ? JSON.parse(raw) : null;
+      if(!cfg || !cfg.projectId) return {ok:false, cls:'no', label:'○ Tidak Terhubung', detail:'Belum ada config Firebase. Klik tab Firebase di bawah untuk paste config.'};
+      var connected = !!(window.firebase && window.firebase.apps && window.firebase.apps.length);
+      if(connected) return {ok:true, cls:'ok', label:'● Terhubung', detail:'Project: '+cfg.projectId+' — Data blog tersimpan ke Firestore. Terakhir dicek: '+new Date().toLocaleTimeString('id-ID')};
+      return {ok:false, cls:'wait', label:'◐ Config Tersimpan, Belum Tersambung', detail:'Project: '+cfg.projectId+' — Klik tab Firebase lalu Simpan & Sambungkan.'};
+    }catch(e){ return {ok:false, cls:'no', label:'○ Tidak Terhubung', detail:'Config rusak, paste ulang di tab Firebase.'}; }
   }
-  function renderFbStatus(){
-    var box = document.getElementById('tensei-fb-status');
-    if(!box) return;
-    var s = getFbStatus();
-    box.innerHTML = '<span class="fb-badge '+(s.ok?'fb-ok':'fb-no')+'">'+(s.ok?'● Terhubung':'○ Tidak Terhubung')+'</span><div style="font-size:13px;color:#a1a1b8;margin-top:8px">'+s.detail+'</div><div style="font-size:12px;color:#71717a;margin-top:4px">Terakhir dicek: '+new Date().toLocaleTimeString('id-ID')+'</div>';
-    var origStatus = document.getElementById('fb-status-text');
-    if(origStatus) origStatus.textContent = 'Status: '+(s.ok?'Terhubung - '+(JSON.parse(localStorage.getItem('tensei_firebase_cfg')||'{}').projectId||''):'Tidak Terhubung');
+  function renderBadge(){
+    var b = document.getElementById('ts-fb-badge');
+    var d = document.getElementById('ts-fb-detail');
+    if(!b) return;
+    var s = fbStatus();
+    b.className = s.cls;
+    b.id = 'ts-fb-badge';
+    b.textContent = s.label;
+    if(d) d.textContent = s.detail;
+    // Update juga teks status di dalam modal Firebase kalau modal lagi kebuka
+    var modalStatus = document.getElementById('ts-fb-status');
+    if(modalStatus) modalStatus.textContent = 'Status: ' + s.label + ' - ' + s.detail;
   }
-  // Update status tiap 2 detik + tiap klik
-  setInterval(renderFbStatus, 2000);
-  document.addEventListener('click', function(){ setTimeout(renderFbStatus, 500); });
+  setInterval(renderBadge, 2000);
+  document.addEventListener('click', function(){ setTimeout(renderBadge, 400); });
 
-  function buildAdminTools(){
-    if(document.getElementById('tensei-admin-tools')) return null;
+  function isAdminDashboard(){
+    var txt = document.body.innerText || '';
+    // Trio ini HANYA ada di halaman Dashboard Admin, bukan di beranda / footer
+    return txt.indexOf('Kelola Aplikasi')>-1 && txt.indexOf('Kelola Blog')>-1 && txt.indexOf('Pengaturan Toko')>-1;
+  }
+  function findAdminAnchor(){
+    // Cari tablist admin: elemen yang punya aria-label "Menu admin"
+    var tablist = document.querySelector('[aria-label="Menu admin"]');
+    if(tablist) return tablist;
+    // Fallback: cari tombol "Kelola Aplikasi"
+    var btns = Array.prototype.slice.call(document.querySelectorAll('button'));
+    for(var i=0;i<btns.length;i++){ if((btns[i].textContent||'').trim()==='Kelola Aplikasi') return btns[i].parentElement; }
+    return null;
+  }
+  function buildPanel(){
     var wrap = document.createElement('div');
-    wrap.id = 'tensei-admin-tools';
-    wrap.innerHTML = '<h3 style="margin:0;font-size:16px">Pengaturan Tambahan</h3><p style="font-size:13px;color:#a1a1b8;margin:6px 0 0">Firebase, Kode AdSense & Edit Blog - semua di dalam menu Admin.</p>'
-      + '<div class="tabs"><button data-atab="firebase" class="active">Firebase</button><button data-atab="adsense">Kode AdSense</button><button data-atab="blog">Edit Blog</button></div>'
-      + '<div id="tensei-atab-firebase"></div><div id="tensei-atab-adsense" style="display:none"></div><div id="tensei-atab-blog" style="display:none"></div>';
-    // Pindahkan isi panel lama ke dalam tab
-    setTimeout(function(){
-      var fbPanel = document.getElementById('tensei-fb-panel');
-      var adPanel = document.getElementById('tensei-ad-panel');
-      var blogPanel = document.getElementById('tensei-blog-panel');
-      if(fbPanel){
-        // Tambah badge status di atas panel Firebase
-        var badge = document.createElement('div');
-        badge.id = 'tensei-fb-status';
-        badge.style.marginBottom = '12px';
-        document.getElementById('tensei-atab-firebase').appendChild(badge);
-        // Pindahkan isi panel (tanpa header duplikat) - clone inner
-        var clone = fbPanel.cloneNode(true);
-        clone.style.display = 'block'; clone.style.position='static'; clone.style.inset='auto'; clone.style.transform='none'; clone.style.width='auto'; clone.style.maxWidth='none'; clone.style.maxHeight='none'; clone.style.overflow='visible';
-        // Hilangkan tombol tutup di dalam admin (nggak perlu)
-        clone.querySelectorAll('button').forEach(function(b){ if(b.textContent.indexOf('Tutup')>-1) b.style.display='none'; });
-        document.getElementById('tensei-atab-firebase').appendChild(clone);
-        fbPanel.style.display='none';
-      }
-      if(adPanel){
-        var c2 = adPanel.cloneNode(true);
-        c2.style.display='block'; c2.style.position='static'; c2.style.inset='auto'; c2.style.transform='none'; c2.style.width='auto'; c2.style.maxWidth='none';
-        c2.querySelectorAll('button').forEach(function(b){ if(b.textContent.indexOf('Tutup')>-1) b.style.display='none'; });
-        document.getElementById('tensei-atab-adsense').appendChild(c2);
-        adPanel.style.display='none';
-      }
-      if(blogPanel){
-        var c3 = blogPanel.cloneNode(true);
-        c3.style.display='block'; c3.style.position='static'; c3.style.inset='auto'; c3.style.transform='none'; c3.style.width='auto'; c3.style.maxWidth='none'; c3.style.maxHeight='none'; c3.style.overflow='visible';
-        c3.querySelectorAll('button').forEach(function(b){ if(b.textContent.indexOf('Tutup')>-1) b.style.display='none'; });
-        document.getElementById('tensei-atab-blog').appendChild(c3);
-        blogPanel.style.display='none';
-      }
-      renderFbStatus();
-      // Tab switching - delegasi
-      wrap.querySelectorAll('[data-atab]').forEach(function(btn){
-        btn.addEventListener('click', function(){
-          wrap.querySelectorAll('[data-atab]').forEach(function(b){b.classList.remove('active')});
-          btn.classList.add('active');
-          ['firebase','adsense','blog'].forEach(function(k){
-            document.getElementById('tensei-atab-'+k).style.display = (k===btn.getAttribute('data-atab')?'block':'none');
-          });
-          renderFbStatus();
-        });
+    wrap.id = 'ts-admin-tools';
+    wrap.innerHTML = '<h3>Pengaturan Tambahan</h3><p class="ts-admin-sub">Firebase, Kode AdSense & Edit Blog — semua di dalam menu Admin ini.</p>'
+      + '<div><span id="ts-fb-badge" class="no">○ Tidak Terhubung</span><div id="ts-fb-detail" class="ts-fb-detail"></div></div>'
+      + '<div id="ts-admin-tabs"><button data-tab="firebase">Firebase</button><button data-tab="adsense">Kode AdSense</button><button data-tab="blog">Edit Blog</button></div>'
+      + '<p class="ts-admin-sub" style="margin-top:10px">Klik salah satu tab di atas untuk buka pengaturannya. Pengaturan tidak akan muncul di beranda.</p>';
+    wrap.querySelectorAll('#ts-admin-tabs button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        // Tandai aktif
+        wrap.querySelectorAll('#ts-admin-tabs button').forEach(function(b){b.classList.remove('active')});
+        btn.classList.add('active');
+        if(typeof window.tsOpen==='function') window.tsOpen(btn.getAttribute('data-tab'));
+        setTimeout(renderBadge, 300);
       });
-    }, 100);
+    });
     return wrap;
   }
-
-  function tryInject(){
-    // Cari halaman Admin: ada teks "Dashboard Admin" atau "Kelola" atau tombol logout admin
-    var bodyText = document.body.innerText || '';
-    var isAdmin = bodyText.indexOf('Dashboard Admin')>-1 || bodyText.indexOf('Masuk ke Dashboard')>-1 || bodyText.indexOf('Kelola Aplikasi')>-1;
-    if(!isAdmin) {
-      var existing = document.getElementById('tensei-admin-tools');
-      if(existing) existing.style.display='none';
+  function sync(){
+    // 1. Pastikan tombol melayang tidak pernah muncul lagi
+    var floating = document.getElementById('ts-extra-btns');
+    if(floating) floating.remove();
+    // 2. Kalau bukan halaman admin, hapus panel admin (jangan nongol di beranda)
+    if(!isAdminDashboard()){
+      var old = document.getElementById('ts-admin-tools');
+      if(old) old.remove();
       return;
     }
-    var existing = document.getElementById('tensei-admin-tools');
-    if(existing){ existing.style.display='block'; return; }
-    // Cari container admin: elemen yang mengandung "Dashboard Admin"
-    var all = document.querySelectorAll('div, main, section');
-    var target = null;
-    for(var i=0;i<all.length;i++){
-      if((all[i].innerText||'').indexOf('Dashboard Admin')>-1 && all[i].children.length<20){ target=all[i]; break; }
+    // 3. Kalau sudah di admin dan panel sudah ada, update badge saja
+    if(document.getElementById('ts-admin-tools')){ renderBadge(); return; }
+    // 4. Sisipkan panel TEPAT di bawah tab Menu admin
+    var anchor = findAdminAnchor();
+    var panel = buildPanel();
+    if(anchor && anchor.parentNode){
+      anchor.parentNode.insertBefore(panel, anchor.nextSibling);
+    } else {
+      // Fallback: taruh di atas main
+      var main = document.querySelector('main') || document.body;
+      main.insertBefore(panel, main.firstChild);
     }
-    if(!target) target = document.querySelector('main') || document.body;
-    var tools = buildAdminTools();
-    if(tools){
-      // Sisipkan di atas, biar kelihatan pertama di admin
-      if(target.firstChild) target.insertBefore(tools, target.firstChild);
-      else target.appendChild(tools);
-    }
+    renderBadge();
   }
-  setInterval(tryInject, 800);
-  // Override fungsi lama showFb/showAd/showBlog biar buka tab admin, bukan popup
-  window._origShowFb = window.showFbPanel;
-  window.showFbPanel = function(){ tryInject(); setTimeout(function(){ var t=document.getElementById('tensei-admin-tools'); if(t){ t.scrollIntoView({behavior:'smooth'}); var b=t.querySelector('[data-atab="firebase"]'); if(b) b.click(); } }, 200); };
-  window.showAdPanel = function(){ tryInject(); setTimeout(function(){ var t=document.getElementById('tensei-admin-tools'); if(t){ t.scrollIntoView({behavior:'smooth'}); var b=t.querySelector('[data-atab="adsense"]'); if(b) b.click(); } }, 200); };
-  window.showBlogPanel = function(){ tryInject(); setTimeout(function(){ var t=document.getElementById('tensei-admin-tools'); if(t){ t.scrollIntoView({behavior:'smooth'}); var b=t.querySelector('[data-atab="blog"]'); if(b) b.click(); } }, 200); };
+  // Cek tiap 600ms karena React render ulang tiap ganti tab
+  setInterval(sync, 600);
+  // Override tsOpen lama biar modal tetap kebuka dari admin (tidak dari luar)
+  var origTsOpen = window.tsOpen;
 })();
 </script>
 </body>
