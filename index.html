@@ -3,221 +3,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tensei Store - Toko Aplikasi iOS Legal</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><meta name="description" content="Direktori aplikasi iOS legal dan open-source dengan sumber resmi.">
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:radial-gradient(900px 400px at 20% 0%, #2e1065 0%, transparent 60%),radial-gradient(800px 400px at 90% 10%, #1e3a8a 0%, transparent 55%),#0b0b14;color:#fff;line-height:1.5}
-a{color:#a78bfa;text-decoration:none}button{cursor:pointer}
-header{position:sticky;top:0;z-index:20;background:rgba(11,11,20,.95);backdrop-filter:blur(10px);border-bottom:1px solid #26263a}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-.top{display:flex;align-items:center;gap:12px;padding:12px 0}
-.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#2563eb);display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden;flex-shrink:0}
-.logo img{width:100%;height:100%;object-fit:cover}
-.brand{flex:1;min-width:0}.brand b{font-size:18px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand span{font-size:12px;color:#a1a1b8;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nav{display:flex;gap:6px;padding:0 0 10px;flex-wrap:wrap}.nav button{border:1px solid #2d2d44;background:#151523;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px}.nav button.active{background:#fff;color:#000;font-weight:700}
-.hero{padding:28px 0 10px}.hero h1{font-size:34px;background:linear-gradient(90deg,#fff,#c4b5fd,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.15;margin:0}.hero p{color:#b8b8cc;max-width:650px}
-.badge{display:inline-block;background:#1e1b3a;border:1px solid #3b2f6b;color:#c4b5fd;padding:5px 10px;border-radius:999px;font-size:12px;margin-bottom:12px}
-.searchrow{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.searchrow input,.searchrow select{flex:1;min-width:160px;background:#151523;border:1px solid #2d2d44;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding-bottom:20px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:40px}}
-.card{background:linear-gradient(180deg,#1a1a2e,#141422);border:1px solid #2e2e4a;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);border:1px solid #26263a;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.app-top{display:flex;gap:12px}.app-icon{position:relative;width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#312e81,#1e40af);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;overflow:hidden;flex-shrink:0}.app-icon img{width:100%;height:100%;object-fit:cover}
-.app-top b{font-size:15px;line-height:1.3}.app-top small{color:#9a9ab0;font-size:12px}
-.card p{font-size:13px;color:#b8b8cc;margin:0;flex:1}
-.pill{font-size:11px;background:#1e293b;border:1px solid #334155;padding:3px 8px;border-radius:999px;color:#cbd5e1}
-.btn{display:block;text-align:center;background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff;color:#000;font-weight:800;padding:11px;border-radius:999px;font-size:14px;border:0;width:100%}
-.btn2{background:transparent;color:#fff;border:1px solid #3a3a55}
-.section{padding:18px 0}.section h2{font-size:20px;margin:0 0 6px}.muted{color:#a1a1b8;font-size:13px}
-.blog-card{background:#151523;border:1px solid #26263a;border-radius:16px;padding:14px;margin-bottom:12px}.blog-card img{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-bottom:10px}
-footer{border-top:1px solid #26263a;padding:22px 0;color:#8b8b9e;font-size:13px}
-/* admin */
-.field{width:100%;background:#0f0f1c;border:1px solid #2d2d44;color:#fff;padding:12px;border-radius:12px;font-size:14px;margin-top:6px}
-label{font-size:13px;font-weight:600;display:block;margin-top:14px}
-.card2{background:#151523;border:1px solid #26263a;border-radius:16px;padding:16px;margin-bottom:14px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button{padding:9px 14px;border-radius:999px;border:1px solid #2d2d44;background:#0f0f1c;color:#fff}.tabs button.active{background:#fff;color:#000;font-weight:700}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
-.notice{background:#fef3c7;color:#92400e;padding:12px;border-radius:12px;font-size:13px;margin:12px 0}
-.success{background:#dcfce7;color:#166534;padding:12px;border-radius:12px;font-size:13px;margin:12px 0}
-.hidden{display:none!important}
-table{width:100%;font-size:13px;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #26263a;text-align:left;vertical-align:top}
-.small{font-size:12px;color:#a1a1b8}
-input[type=file]{color:#fff;font-size:13px}
-</style>
+<title>Tensei Store - Toko Aplikasi iOS Legal & Terpercaya</title>
+<meta name="description" content="Tensei Store adalah direktori aplikasi iOS legal dan open-source. Semua aplikasi diarahkan ke App Store resmi, website developer, atau GitHub resmi. Tanpa IPA bajakan.">
+<meta name="keywords" content="Tensei Store, aplikasi iOS, sideload legal, AltStore, TrollStore, Delta emulator, UTM">
+<meta property="og:title" content="Tensei Store - Toko Aplikasi iOS Legal">
+<meta property="og:description" content="Direktori aplikasi iOS legal. Link resmi, tanpa IPA bajakan.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://efendyzaidoen.github.io/Tensei-Store/">
+<link id="siteFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='32' font-weight='800' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<link id="appleTouch" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='32' font-weight='800' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-
+<style>
+:root{--bg:#f5f5f7;--card:#ffffff;--text:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--blue:#0066cc;--blue2:#0071e3;--radius:18px}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;gap:12px;padding:14px 0 8px}
+.logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#2563eb);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px;overflow:hidden;flex-shrink:0}
+.logo img{width:100%;height:100%;object-fit:cover}
+.brand{flex:1;min-width:0}.brand b{font-size:19px;letter-spacing:-.02em;display:block;line-height:1.1}.brand span{font-size:12px;color:var(--muted);display:block}
+.nav{display:flex;gap:18px;padding:6px 0 12px;overflow-x:auto;white-space:nowrap}.nav button{border:0;background:none;font-size:13px;color:var(--text);padding:6px 2px;cursor:pointer}.nav button.active{color:var(--blue);font-weight:700;border-bottom:2px solid var(--blue)}
+.adminBtn{background:#1d1d1f!important;color:#fff!important;padding:8px 16px!important;border-radius:999px!important;font-weight:600}
+.hero{padding:44px 0 18px}.hero h1{font-size:44px;line-height:1.05;letter-spacing:-.03em;margin:0;font-weight:800}.hero h1 span{background:linear-gradient(90deg,#7c3aed,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:640px){.hero h1{font-size:34px}}
+.hero p{color:var(--muted);font-size:17px;max-width:640px;margin:14px 0 0}
+.badge{display:inline-flex;gap:6px;align-items:center;background:#e8f0ff;color:#004a9e;border:1px solid #c7dcff;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.searchrow input,.searchrow select{flex:1;min-width:180px;background:#fff;border:1px solid var(--line);color:var(--text);padding:13px 16px;border-radius:12px;font-size:14px;outline:none}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:8px 0 22px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid #e8e8ed;border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.app-top{display:flex;gap:12px}.app-icon{position:relative;width:60px;height:60px;border-radius:14px;background:linear-gradient(135deg,#e0e7ff,#dbeafe);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#1e40af;overflow:hidden;flex-shrink:0;border:1px solid #e0e7ff}.app-icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.app-top b{font-size:16px}.app-top small{color:var(--muted);font-size:12px}
+.card p{font-size:14px;color:#424245;margin:0;flex:1}
+.pill{font-size:11px;background:#f5f5f7;border:1px solid var(--line);padding:4px 9px;border-radius:999px;color:#424245;font-weight:600}
+.btn{display:block;text-align:center;background:var(--blue2);color:#fff!important;font-weight:600;padding:12px;border-radius:999px;font-size:14px;border:0;width:100%;cursor:pointer;text-decoration:none!important}.btn2{background:#f5f5f7!important;color:#1d1d1f!important;border:1px solid var(--line)}
+.ad-slot{background:#fff;border:1px dashed #c7c7cc;border-radius:12px;padding:14px;text-align:center;margin:16px 0}.ad-slot small{color:#86868b;letter-spacing:.12em;font-size:10px;text-transform:uppercase}.ad-slot p{font-size:12px;color:#86868b;margin:6px 0 0}
+.blog-card{background:#fff;border:1px solid #e8e8ed;border-radius:18px;overflow:hidden;margin-bottom:16px}.blog-card img{width:100%;max-height:240px;object-fit:cover;display:block}.blog-card>div{padding:18px}
+footer{border-top:1px solid var(--line);background:#fff;padding:28px 0 34px;color:#6e6e73;font-size:13px;margin-top:20px}.foot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}@media(min-width:700px){.foot-grid{grid-template-columns:2fr 1fr 1fr 1fr}}
+.field{width:100%;background:#fff;border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:12px;font-size:14px;margin-top:6px}
+label{font-size:13px;font-weight:600;display:block;margin-top:14px}
+.card2{background:#fff;border:1px solid #e8e8ed;border-radius:16px;padding:18px;margin-bottom:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--text);cursor:pointer;font-size:13px}.tabs button.active{background:#1d1d1f;color:#fff;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.notice{background:#fff8e1;border:1px solid #ffe082;padding:12px;border-radius:12px;font-size:13px;margin:12px 0;color:#5d4037}.success{background:#e8f5e9;border:1px solid #a5d6a7;padding:12px;border-radius:12px;font-size:13px;margin:12px 0;color:#2e7d32}
+.hidden{display:none!important}
+.small{font-size:12px;color:var(--muted)}
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;background:#1d1d1f;color:#fff;padding:14px 16px;border-radius:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:13px}.cookie button{background:#fff;color:#000;border:0;padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer}
+.section{padding:22px 0}.section h2{font-size:28px;letter-spacing:-.02em;margin:0 0 6px}.muted{color:var(--muted);font-size:14px}
+</style>
 </head>
 <body>
 <header><div class="wrap">
 <div class="top">
-<div class="logo" id="logoBox">🍎🧺</div>
+<div class="logo" id="logoBox"><svg width="24" height="24" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="white" fill-opacity="0.2"/><text x="32" y="42" font-family="Arial" font-size="32" font-weight="800" fill="white" text-anchor="middle">T</text></svg></div>
 <div class="brand"><b id="storeName">Tensei Store</b><span id="storeTagline">Toko Aplikasi iOS Legal &amp; Terpercaya</span></div>
-<button onclick="showPage('admin')" style="background:#fff;color:#000;border:0;padding:9px 14px;border-radius:999px;font-weight:700;font-size:13px">Admin</button>
+<button class="adminBtn" onclick="showPage('admin')">Admin</button>
 </div>
 <div class="nav">
-<button class="active" data-nav="home" onclick="showPage('home')">🏠 Beranda</button>
-<button data-nav="blog" onclick="showPage('blog')">📰 Blog</button>
-<button data-nav="about" onclick="showPage('about')">ℹ️ Tentang</button>
-<button data-nav="privacy" onclick="showPage('privacy')">🔒 Privasi</button>
-<button data-nav="contact" onclick="showPage('contact')">✉️ Kontak</button>
+<button data-nav="home" class="active" onclick="showPage('home')">Beranda</button>
+<button data-nav="blog" onclick="showPage('blog')">Blog</button>
+<button data-nav="about" onclick="showPage('about')">Tentang</button>
+<button data-nav="privacy" onclick="showPage('privacy')">Privasi</button>
+<button data-nav="terms" onclick="showPage('terms')">Syarat</button>
+<button data-nav="disclaimer" onclick="showPage('disclaimer')">Disclaimer</button>
+<button data-nav="contact" onclick="showPage('contact')">Kontak</button>
 </div>
 </div></header>
-
 <main class="wrap">
-<!-- HOME -->
 <div id="page-home">
-<div class="hero"><span class="badge">✅ 100% Legal • Link Resmi • Tanpa IPA Bajakan</span>
-<h1 id="heroTitle">Cari aplikasi iOS<br>yang aman &amp; legal.</h1>
+<div class="hero"><span class="badge">100% Legal &bull; Link Resmi &bull; Tanpa IPA Bajakan</span>
+<h1 id="heroTitle">Cari aplikasi iOS<br><span>yang aman &amp; legal.</span></h1>
 <p id="heroDesc">Semua aplikasi di sini diarahkan ke App Store resmi, website developer, atau GitHub resmi. Tensei Store tidak menyediakan file IPA bajakan / crack.</p>
 <div class="searchrow"><input id="q" placeholder="Cari Delta, UTM, VLC..." oninput="renderApps()"><select id="cat" onchange="renderApps()"><option value="">Semua Kategori</option><option>Sideload</option><option>Emulator</option><option>Utilitas</option><option>Editor Kode</option><option>Media</option><option>Chat</option><option>Browser</option><option>Developer</option></select></div>
 <p class="small" id="countText"></p>
 </div>
+<div class="ad-slot"><small>Advertisement</small><p>Ruang iklan - akan diisi Google AdSense setelah akun disetujui. Tempel kode AdSense di sini.</p></div>
 <div class="grid" id="appGrid"></div>
-<div class="notice">💡 <b>Tips iPhone 6s (iOS 15.8.8):</b> Cek deskripsi tiap app. Beberapa app terbaru butuh iOS 16+. Kalau tombol Install nggak bisa dibuka, berarti app itu tidak support iOS kamu.</div>
+<div class="notice"><b>Tips iPhone 6s (iOS 15.8.8):</b> Cek deskripsi tiap app. Beberapa app terbaru butuh iOS 16+.</div>
+<div class="section"><h2>Artikel Terbaru</h2><p class="muted">Tips sideload, emulator, dan app iOS legal.</p><div id="homeBlogPreview"></div><a href="#" onclick="showPage('blog');return false" style="font-weight:700">Lihat Semua Artikel</a></div>
 </div>
-
-<!-- BLOG -->
-<div id="page-blog" class="hidden section"><h2>📰 Blog</h2><p class="muted">Tips sideload, emulator, dan app iOS legal.</p><div id="blogList"></div></div>
-
-<!-- ABOUT -->
-<div id="page-about" class="hidden section"><h2>Tentang Tensei Store</h2><p class="muted">Tensei Store adalah direktori aplikasi iOS legal. Kami hanya menautkan ke sumber resmi: App Store, website developer, dan repositori GitHub resmi. Kami tidak meng-host, membagikan, atau menjual file IPA bajakan, crack, atau modifikasi berbayar yang dilanggar lisensinya.</p><h3>Cara Install</h3><ol class="muted"><li>Pilih aplikasi di beranda</li><li>Klik Install / Kunjungi Situs Resmi</li><li>Ikuti panduan di situs resmi / App Store</li></ol><h3>Iklan</h3><p class="muted">Halaman ini disiapkan agar memenuhi kebijakan AdSense: ada halaman Tentang, Privasi, dan Kontak yang jelas.</p></div>
-
-<!-- PRIVACY -->
-<div id="page-privacy" class="hidden section"><h2>Kebijakan Privasi</h2><p class="muted">Tensei Store tidak mengumpulkan data pribadi tanpa izin. Data admin dan pengaturan yang kamu ubah di perangkat ini disimpan di localStorage browser / HP kamu sendiri, bukan di server kami. Kami tidak menjual data. Untuk pertanyaan, hubungi email support di halaman Kontak.</p></div>
-
-<!-- CONTACT -->
-<div id="page-contact" class="hidden section"><h2>Kontak</h2><p class="muted">Email support: <b id="supportEmailText">efendyzaidoen@gmail.com</b></p><p class="muted">Untuk request aplikasi baru, laporkan link rusak, atau kerjasama, kirim email dengan subjek yang jelas.</p></div>
-
-<!-- ADMIN -->
+<div id="page-blog" class="hidden section"><h2>Blog</h2><p class="muted">Update terbaru seputar aplikasi iOS legal, sideload, dan emulator.</p><div class="searchrow"><input id="blogSearch" placeholder="Cari artikel..." oninput="renderBlogFiltered()"></div><div id="blogList"></div><div class="ad-slot"><small>Advertisement</small><p>Ruang iklan Blog - AdSense</p></div></div>
+<div id="page-blogDetail" class="hidden section"><a href="#" onclick="showPage('blog');return false">Kembali ke Blog</a><h2 id="blogDetailTitle" style="margin-top:12px"></h2><p class="small" id="blogDetailDate"></p><img id="blogDetailImg" style="width:100%;max-height:360px;object-fit:cover;border-radius:16px;display:none"><p id="blogDetailBody" style="font-size:16px;line-height:1.7;margin-top:16px"></p></div>
+<div id="page-about" class="hidden section"><h2>Tentang Tensei Store</h2><p class="muted">Tensei Store adalah direktori aplikasi iOS legal yang dikelola secara independen. Kami hanya menautkan ke sumber resmi: App Store, website developer, dan repositori GitHub resmi. Kami tidak meng-host, membagikan, menjual, atau menyediakan file IPA bajakan, crack, atau modifikasi berbayar yang melanggar lisensi.</p><h3>Cara Install</h3><ol class="muted"><li>Pilih aplikasi di beranda</li><li>Klik Install / Situs Resmi</li><li>Ikuti panduan di situs resmi / App Store</li></ol><h3>Redaksi</h3><p class="muted">Konten blog ditulis dan diperbarui oleh tim Tensei Store. Setiap artikel mencantumkan tanggal update.</p></div>
+<div id="page-privacy" class="hidden section"><h2>Kebijakan Privasi</h2><p class="muted">Terakhir diperbarui: 15 Desember 2026</p><p class="muted">Tensei Store menghormati privasi pengunjung. Kami tidak menjual data pribadi. Data yang disimpan: LocalStorage di perangkat kamu, Firebase/Firestore untuk sinkronisasi, Cookie &amp; Iklan Google AdSense (pelajari di policies.google.com/privacy). Untuk permintaan hapus data, hubungi email support.</p></div>
+<div id="page-terms" class="hidden section"><h2>Syarat &amp; Ketentuan</h2><p class="muted">Dengan mengakses Tensei Store, kamu setuju: (1) Semua link menuju pihak ketiga. (2) Dilarang menyalahgunakan situs untuk distribusi konten bajakan. (3) Logo dan nama aplikasi milik developer masing-masing. (4) Kami dapat mengubah isi situs sewaktu-waktu.</p></div>
+<div id="page-disclaimer" class="hidden section"><h2>Disclaimer</h2><p class="muted">Informasi di Tensei Store disediakan apa adanya untuk tujuan edukasi. Kami berusaha memastikan link resmi dan akurat, tetapi tidak menjamin ketersediaan atau kompatibilitas setiap aplikasi di semua versi iOS. Selalu cek halaman resmi developer sebelum install. Tensei Store tidak berafiliasi dengan Apple Inc.</p></div>
+<div id="page-contact" class="hidden section"><h2>Kontak</h2><p class="muted">Email support: <b id="supportEmailText">efendyzaidoen@gmail.com</b></p><p class="muted">Untuk request aplikasi baru, laporkan link rusak, koreksi artikel, atau kerjasama, kirim email dengan subjek yang jelas.</p></div>
 <div id="page-admin" class="hidden section">
-<h2>🔐 Dashboard Admin</h2>
-<p class="muted">Login tidak menampilkan akun demo. Akun pertama dibuat saat pertama kali login. Data tersimpan di HP / browser ini (localStorage), jadi tidak hilang saat refresh.</p>
-<div id="adminLoginBox" class="card2">
-<h3 id="loginTitle">Login Admin</h3>
-<p class="small" id="loginHint"></p>
-<label>Email Admin<input class="field" id="loginEmail" type="email" placeholder="email admin kamu" autocomplete="email"></label>
-<label>Kata Sandi<input class="field" id="loginPass" type="password" placeholder="kata sandi admin" autocomplete="current-password"></label>
-<button class="btn" style="margin-top:14px" onclick="doLogin()">Masuk</button>
-<p id="loginMsg" class="small"></p>
-</div>
-
-<div id="adminPanel" class="hidden">
-<p class="success">Login sebagai <b id="adminWho"></b> • <a href="#" onclick="doLogout();return false">Logout</a></p>
-<div class="tabs"><button class="active" data-tab="apps" onclick="setTab('apps')">📱 Aplikasi</button><button data-tab="blog" onclick="setTab('blog')">📰 Blog</button><button data-tab="settings" onclick="setTab('settings')">⚙️ Pengaturan Toko</button><button data-tab="accounts" onclick="setTab('accounts')">👤 Akun Admin</button><button data-tab="backup" onclick="setTab('backup')">💾 Backup</button><button data-tab="firebase" onclick="setTab('firebase')">🔥 Firebase</button></div>
-
-<div id="tab-apps">
-<div class="card2"><h3>Tambah / Edit Aplikasi</h3>
-<input type="hidden" id="editId">
-<label>Nama App<input class="field" id="fName" placeholder="Contoh: Delta"></label>
-<label>Kategori<select class="field" id="fCat"><option>Sideload</option><option>Emulator</option><option>Utilitas</option><option>Editor Kode</option><option>Media</option><option>Chat</option><option>Browser</option><option>Developer</option></select></label>
-<label>Deskripsi<textarea class="field" id="fDesc" rows="3" placeholder="Deskripsi singkat, info iOS support, dll"></textarea></label>
-<label>Link Install Resmi (App Store / Website Developer / GitHub Resmi)<input class="field" id="fLink" placeholder="https://..."></label>
-<label>Icon - pilih salah satu:</label>
-<label>1) Upload icon (PNG/JPG)<input type="file" id="fIconFile" accept="image/*"></label>
-<label>2) Atau tulis path / link icon (misal: icons/delta.png)<input class="field" id="fIcon" placeholder="icons/delta.png atau https://..."></label>
-<div class="row" style="margin-top:14px"><button class="btn" onclick="saveApp()">💾 Simpan Aplikasi</button><button class="btn btn2" onclick="resetAppForm()">Batal / Baru</button></div>
-<p class="small">Icon yang diupload tersimpan sebagai data gambar di HP ini. Kalau mau permanen untuk semua pengunjung, upload juga file icon ke folder <b>icons/</b> di GitHub dan isi kolom path di atas, misal <b>icons/delta.png</b>.</p>
-</div>
-<div class="card2"><h3>⚠️ App Hilang / Cuma 1?</h3><p class="small">Kalau di beranda cuma muncul 1 app (misal cuma TrollStore), klik ini. Ini akan kembalikan 12 app bawaan ke HP ini + ke Firebase.</p><button class="btn" onclick="restoreDefaultApps()">♻️ Pulihkan 12 App Bawaan</button><p id="restoreMsg" class="small"></p></div><div id="adminAppList"></div>
-</div>
-
-<div id="tab-blog" class="hidden">
-<div class="card2"><h3>Tambah / Edit Artikel</h3><input type="hidden" id="editBlogId">
-<label>Judul<input class="field" id="bTitle" placeholder="Judul artikel"></label>
-<label>Isi Artikel<textarea class="field" id="bBody" rows="5" placeholder="Tulis artikel..."></textarea></label>
-<label>Gambar Artikel (upload)<input type="file" id="bImgFile" accept="image/*"></label>
-<label>Atau link gambar<input class="field" id="bImg" placeholder="https://... atau blog/gambar.jpg"></label>
-<button class="btn" style="margin-top:14px" onclick="saveBlog()">💾 Simpan Artikel</button></div>
-<div id="adminBlogList"></div>
-</div>
-
-<div id="tab-settings" class="hidden">
-<div class="card2"><h3>Pengaturan Toko</h3>
-<label>Nama Toko<input class="field" id="sName"></label>
-<label>Tagline<input class="field" id="sTagline"></label>
-<label>Email Support<input class="field" id="sEmail"></label>
-<label>Judul Hero<input class="field" id="sHeroTitle"></label>
-<label>Deskripsi Hero<textarea class="field" id="sHeroDesc" rows="3"></textarea></label>
-<label>Logo Toko (upload)<input type="file" id="sLogoFile" accept="image/*"></label>
-<label>Atau link logo<input class="field" id="sLogo" placeholder="logo.png atau https://..."></label>
-<button class="btn" style="margin-top:14px" onclick="saveSettings()">💾 Simpan Pengaturan</button>
-<p class="small">Logo juga tersimpan di HP ini. Untuk permanen di GitHub, upload logo ke repo dan isi link-nya di atas.</p></div>
-</div>
-
-<div id="tab-accounts" class="hidden">
-<div class="card2"><h3>Ganti Kata Sandi Saya</h3>
-<label>Kata Sandi Lama<input class="field" id="oldPass" type="password"></label>
-<label>Kata Sandi Baru (min 6)<input class="field" id="newPass" type="password"></label>
-<label>Konfirmasi Baru<input class="field" id="newPass2" type="password"></label>
-<button class="btn" style="margin-top:14px" onclick="changePass()">Simpan Password Baru</button><p id="passMsg" class="small"></p></div>
-<div class="card2"><h3>Tambah Admin Baru</h3>
-<label>Email Admin Baru<input class="field" id="newAdminEmail" type="email"></label>
-<label>Kata Sandi Baru<input class="field" id="newAdminPass" type="password"></label>
-<button class="btn" style="margin-top:14px" onclick="addAdmin()">Tambah Admin</button><p id="addAdminMsg" class="small"></p></div>
-<div class="card2"><h3>Daftar Admin</h3><div id="adminList"></div></div>
-</div>
-
-<div id="tab-backup" class="hidden">
-<div class="card2"><h3>☁️ Auto-Backup ke GitHub (Otomatis)</h3>
-<p class="small">Setiap kamu klik Simpan di admin, file <b>backup.json</b> di repo GitHub kamu akan otomatis ke-update. Token <b>tidak</b> tersimpan di kode, cuma di HP ini (localStorage).</p>
-<label>GitHub Username / Owner<input class="field" id="ghOwner" placeholder="misal: edhotensei"></label>
-<label>Nama Repo<input class="field" id="ghRepo" placeholder="misal: tensei-store"></label>
-<label>Branch<input class="field" id="ghBranch" value="main"></label>
-<label>GitHub Token (PAT - Contents: Read & Write)<input class="field" id="ghToken" type="password" placeholder="ghp_xxxx - jangan dibagikan"></label>
-<label><input type="checkbox" id="ghAuto" style="width:auto"> Aktifkan Auto-Backup ke GitHub</label>
-<button class="btn" style="margin-top:14px" onclick="saveGHSettings()">💾 Simpan Pengaturan GitHub</button>
-<button class="btn btn2" style="margin-top:10px" onclick="testGH()">🧪 Tes Koneksi & Backup Sekarang</button>
-<p id="ghMsg" class="small"></p>
-<p class="small" style="margin-top:10px"><b>Cara buat Token:</b> GitHub > Settings > Developer settings > Personal access tokens > Fine-grained > Repo kamu > Permission Contents: Read and write > Generate. Copy sekali aja, lalu tempel di sini.</p>
-<p class="small" style="color:#fbbf24">⚠️ Jangan pernah taruh token di dalam kode index.html yang di-upload ke GitHub. Token di sini cuma di localStorage HP kamu.</p>
-</div>
-<div class="card2"><h3>🔗 Alternatif: Webhook Backup (Google Apps Script / Make / Zapier)</h3>
-<p class="small">Kalau nggak mau pakai token GitHub, isi URL Webhook. Setiap save, data akan di-POST ke URL itu. Bisa dipakai untuk simpan ke Google Sheet / Drive via Apps Script.</p>
-<label>Webhook URL (opsional)<input class="field" id="webhookUrl" placeholder="https://script.google.com/..."></label>
-<button class="btn" style="margin-top:10px" onclick="saveWebhook()">💾 Simpan Webhook</button><p id="webhookMsg" class="small"></p></div>
-
-<div class="card2"><h3>Backup &amp; Restore</h3><p class="small">Karena GitHub Pages statis, localStorage hanya tersimpan di HP/browser ini. Backup JSON ini biar bisa dipindah ke HP lain atau dipakai untuk update file di GitHub.</p>
-<div class="row" style="margin-top:12px"><button class="btn" onclick="exportJSON()">⬇️ Download Backup JSON</button><button class="btn btn2" onclick="document.getElementById('importFile').click()">⬆️ Import JSON</button></div>
-<input type="file" id="importFile" accept=".json" class="hidden" onchange="importJSON(event)">
-<p class="small" style="margin-top:10px">Untuk membuat perubahan permanen untuk SEMUA pengunjung: setelah edit di admin, download backup, lalu kirim ke Meta AI / edit manual file index.html di Working Copy.</p>
-</div>
-</div>
-
-
-<div id="tab-firebase" class="hidden">
-<div class="card2"><h3>🔥 Firebase - Biar Edit Langsung Live untuk Semua Pengunjung</h3>
-<p class="small">Kalau Firebase aktif, data aplikasi / blog / pengaturan diambil dari Firestore, bukan cuma dari HP ini. Kamu edit di iPhone kamu, pengunjung di HP lain langsung lihat update-nya. Kalau Firebase belum diisi, web tetap jalan pakai localStorage.</p>
-<p id="fbStatus" class="small" style="background:#1e293b;padding:10px;border-radius:10px">Status: Belum aktif (mode localStorage)</p>
-<label>Firebase Config (JSON) - copy dari Firebase Console > Project Settings > Your apps > Web app</label>
-<textarea class="field" id="fbConfig" rows="6" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
-<div class="row" style="margin-top:12px"><button class="btn" onclick="saveFirebaseConfig()">💾 Simpan &amp; Sambungkan Firebase</button><button class="btn btn2" onclick="disableFirebase()">Matikan Firebase (Balik ke localStorage)</button></div>
-<p id="fbMsg" class="small"></p>
-<h3 style="margin-top:18px">👤 Admin Firebase (Auth)</h3>
-<p class="small">Kalau Firebase aktif, login pakai Firebase Auth (lebih aman, password terenkripsi di server Google, bukan di kode). Buat admin pertama di sini.</p>
-<label>Email Admin Firebase<input class="field" id="fbEmail" type="email" placeholder="email admin"></label>
-<label>Password Firebase (min 6)<input class="field" id="fbPass" type="password"></label>
-<div class="row" style="margin-top:12px"><button class="btn" onclick="fbCreateAdmin()">➕ Buat Admin Firebase</button><button class="btn btn2" onclick="fbLogin()">🔑 Login Pakai Firebase</button></div>
-<p id="fbAuthMsg" class="small"></p>
-<div class="notice">📋 <b>Cara setup 3 menit:</b><br>1. Buka console.firebase.google.com > Add Project > nama: tensei-store > Create<br>2. Build > Firestore Database > Create Database > Start in test mode / production > pilih lokasi asia-southeast1 (Singapore)<br>3. Project Settings > Your apps > Web app (&lt;/&gt;) > daftarkan app > copy config JSON<br>4. Tempel config di atas > Simpan<br>5. Di Firestore > Rules, tempel rules di bawah, Publish</div>
-<pre style="white-space:pre-wrap;background:#0f0f1c;padding:12px;border-radius:12px;font-size:11px;overflow:auto">rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /apps/{doc} { allow read: if true; allow write: if request.auth != null; }
-    match /blogs/{doc} { allow read: if true; allow write: if request.auth != null; }
-    match /settings/{doc} { allow read: if true; allow write: if request.auth != null; }
-  }
-}</pre>
-<p class="small">Kalau mau semua orang bisa baca tapi cuma admin yang bisa nulis, pakai rules di atas. Jangan pakai allow read, write: if true untuk selamanya, itu rawan dihapus orang.</p>
-</div>
-</div>
-</div>
-</div>
+<h2>Dashboard Admin</h2><p class="muted">Firebase tetap aktif di versi ini. Data tersimpan di Firebase (jika aktif) dan di perangkat ini.</p>
+<div id="adminLoginBox" class="card2"><h3 id="loginTitle">Login Admin</h3><p class="small" id="loginHint"></p><label>Email Admin<input class="field" id="loginEmail" type="email" placeholder="email admin kamu"></label><label>Kata Sandi<input class="field" id="loginPass" type="password" placeholder="kata sandi admin"></label><button class="btn" style="margin-top:14px" onclick="doLogin()">Masuk</button><p id="loginMsg" class="small"></p></div>
+<div id="adminPanel" class="hidden"><p class="success">Login sebagai <b id="adminWho"></b> &bull; <a href="#" onclick="doLogout();return false">Logout</a></p>
+<div class="tabs"><button class="active" data-tab="apps" onclick="setTab('apps')">Aplikasi</button><button data-tab="blog" onclick="setTab('blog')">Update Blog</button><button data-tab="settings" onclick="setTab('settings')">Pengaturan Toko</button><button data-tab="accounts" onclick="setTab('accounts')">Akun Admin</button><button data-tab="backup" onclick="setTab('backup')">Backup</button><button data-tab="firebase" onclick="setTab('firebase')">Firebase</button></div>
+<div id="tab-apps"><div class="card2"><h3>Tambah / Edit Aplikasi</h3><input type="hidden" id="editId"><label>Nama App<input class="field" id="fName" placeholder="Contoh: Delta"></label><label>Kategori<select class="field" id="fCat"><option>Sideload</option><option>Emulator</option><option>Utilitas</option><option>Editor Kode</option><option>Media</option><option>Chat</option><option>Browser</option><option>Developer</option></select></label><label>Deskripsi<textarea class="field" id="fDesc" rows="3"></textarea></label><label>Link Install Resmi<input class="field" id="fLink" placeholder="https://..."></label><label>Icon - Upload file PNG / SVG (tanpa emoji)</label><input type="file" id="fIconFile" accept="image/*"><label>Atau path / link icon<input class="field" id="fIcon" placeholder="icons/delta.png atau https://..."></label><div class="row" style="margin-top:14px"><button class="btn" onclick="saveApp()">Simpan Aplikasi</button><button class="btn btn2" onclick="resetAppForm()">Batal / Baru</button></div></div><div class="card2"><h3>App Hilang / Cuma 1?</h3><p class="small">Klik untuk kembalikan 12 app bawaan.</p><button class="btn" onclick="restoreDefaultApps()">Pulihkan 12 App Bawaan</button><p id="restoreMsg" class="small"></p></div><div id="adminAppList"></div></div>
+<div id="tab-blog" class="hidden"><div class="card2"><h3>Update Blog - Tambah / Edit Artikel</h3><p class="small">Menu khusus untuk update blog. Artikel langsung tampil di Blog dan Beranda.</p><input type="hidden" id="editBlogId"><label>Judul Artikel<input class="field" id="bTitle" placeholder="Judul artikel"></label><label>Isi Artikel<textarea class="field" id="bBody" rows="6"></textarea></label><label>Gambar Artikel<input type="file" id="bImgFile" accept="image/*"></label><label>Atau link gambar<input class="field" id="bImg" placeholder="https://..."></label><button class="btn" style="margin-top:14px" onclick="saveBlog()">Simpan Artikel</button></div><div class="card2"><h3>Daftar Artikel - Update / Hapus</h3><div id="adminBlogList"></div></div></div>
+<div id="tab-settings" class="hidden"><div class="card2"><h3>Pengaturan Toko &amp; Logo</h3><label>Nama Toko<input class="field" id="sName"></label><label>Tagline<input class="field" id="sTagline"></label><label>Email Support<input class="field" id="sEmail"></label><label>Judul Hero<input class="field" id="sHeroTitle"></label><label>Deskripsi Hero<textarea class="field" id="sHeroDesc" rows="3"></textarea></label><label>Logo Toko - Upload PNG / SVG (ini yang muncul di tab Chrome / favicon)<input type="file" id="sLogoFile" accept="image/*"></label><label>Atau link logo<input class="field" id="sLogo" placeholder="logo.png"></label><button class="btn" style="margin-top:14px" onclick="saveSettings()">Simpan Pengaturan</button><p class="small">Logo yang diupload akan jadi favicon di tab Chrome.</p></div></div>
+<div id="tab-accounts" class="hidden"><div class="card2"><h3>Ganti Kata Sandi Saya</h3><label>Kata Sandi Lama<input class="field" id="oldPass" type="password"></label><label>Kata Sandi Baru<input class="field" id="newPass" type="password"></label><label>Konfirmasi Baru<input class="field" id="newPass2" type="password"></label><button class="btn" style="margin-top:14px" onclick="changePass()">Simpan Password Baru</button><p id="passMsg" class="small"></p></div><div class="card2"><h3>Tambah Admin Baru</h3><label>Email Admin Baru<input class="field" id="newAdminEmail" type="email"></label><label>Kata Sandi Baru<input class="field" id="newAdminPass" type="password"></label><button class="btn" style="margin-top:14px" onclick="addAdmin()">Tambah Admin</button><p id="addAdminMsg" class="small"></p></div><div class="card2"><h3>Daftar Admin</h3><div id="adminList"></div></div></div>
+<div id="tab-backup" class="hidden"><div class="card2"><h3>Backup</h3><div class="row" style="margin-top:12px"><button class="btn" onclick="exportJSON()">Download Backup JSON</button><button class="btn btn2" onclick="document.getElementById('importFile').click()">Import JSON</button></div><input type="file" id="importFile" accept=".json" class="hidden" onchange="importJSON(event)"></div><div class="card2"><h3>Auto-Backup GitHub</h3><label>GitHub Username<input class="field" id="ghOwner"></label><label>Nama Repo<input class="field" id="ghRepo"></label><label>Branch<input class="field" id="ghBranch" value="main"></label><label>GitHub Token<input class="field" id="ghToken" type="password"></label><label><input type="checkbox" id="ghAuto" style="width:auto"> Aktifkan Auto-Backup</label><button class="btn" style="margin-top:14px" onclick="saveGHSettings()">Simpan Pengaturan GitHub</button><button class="btn btn2" style="margin-top:10px" onclick="testGH()">Tes Koneksi</button><p id="ghMsg" class="small"></p></div><div class="card2"><h3>Webhook Backup</h3><label>Webhook URL<input class="field" id="webhookUrl"></label><button class="btn" style="margin-top:10px" onclick="saveWebhook()">Simpan Webhook</button><p id="webhookMsg" class="small"></p></div></div>
+<div id="tab-firebase" class="hidden"><div class="card2"><h3>Firebase - Live Sync (Tetap Aktif)</h3><p id="fbStatus" class="small" style="background:#f5f5f7;padding:10px;border-radius:10px">Status: Belum aktif (mode localStorage)</p><label>Firebase Config (paste dari Console)</label><textarea class="field" id="fbConfig" rows="6" placeholder="Paste config di sini"></textarea><div class="row" style="margin-top:12px"><button class="btn" onclick="saveFirebaseConfig()">Simpan &amp; Sambungkan Firebase</button><button class="btn btn2" onclick="disableFirebase()">Matikan Firebase</button></div><p id="fbMsg" class="small"></p><h3>Admin Firebase</h3><label>Email<input class="field" id="fbEmail" type="email"></label><label>Password<input class="field" id="fbPass" type="password"></label><div class="row" style="margin-top:12px"><button class="btn" onclick="fbCreateAdmin()">Buat Admin Firebase</button><button class="btn btn2" onclick="fbLogin()">Login Pakai Firebase</button></div><p id="fbAuthMsg" class="small"></p></div></div>
+</div></div>
 </main>
-<footer><div class="wrap">© 2026 <span id="footerName">Tensei Store</span> • Direktori iOS Legal • Support: <span id="footerEmail">efendyzaidoen@gmail.com</span><br><span class="small">Semua logo &amp; nama app adalah milik developer masing-masing. Tensei Store hanya menautkan ke sumber resmi.</span></div></footer>
-
+<footer><div class="wrap"><div class="foot-grid"><div><b style="color:#1d1d1f">Tensei Store</b><p>Direktori aplikasi iOS legal. Link resmi, tanpa IPA bajakan.</p><p>Support: <span id="footerEmail">efendyzaidoen@gmail.com</span></p></div><div><b>Navigasi</b><br><a href="#" onclick="showPage('home');return false">Beranda</a><br><a href="#" onclick="showPage('blog');return false">Blog</a><br><a href="#" onclick="showPage('about');return false">Tentang</a></div><div><b>Legal</b><br><a href="#" onclick="showPage('privacy');return false">Privasi</a><br><a href="#" onclick="showPage('terms');return false">Syarat</a><br><a href="#" onclick="showPage('disclaimer');return false">Disclaimer</a><br><a href="#" onclick="showPage('contact');return false">Kontak</a></div><div><b>AdSense</b><p>Halaman ini disiapkan untuk Google AdSense: Tentang, Privasi, Syarat, Disclaimer, Kontak, konten original.</p></div></div><p style="margin-top:18px">&copy; 2026 <span id="footerName">Tensei Store</span> - Semua logo &amp; nama app milik developer masing-masing.</p></div></footer>
+<div class="cookie" id="cookieBar"><span>Kami memakai cookie untuk iklan &amp; analitik. Dengan lanjut, kamu setuju dengan Kebijakan Privasi kami.</span><button onclick="document.getElementById('cookieBar').style.display='none';localStorage.setItem('tensei_cookie','yes')">Setuju</button></div>
 <script>
+
 var LS_APPS='tensei_apps_v2', LS_BLOG='tensei_blog_v2', LS_SET='tensei_settings_v2', LS_ADMINS='tensei_admins_v2';
 function load(k,fb){try{var v=localStorage.getItem(k);return v?JSON.parse(v):fb}catch(e){return fb}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alert('Penyimpanan penuh / localStorage tidak tersedia. Coba hapus icon yang besar.')}} 
@@ -249,10 +142,10 @@ if(!settings || !settings.name){settings=DEFAULT_SET; save(LS_SET,settings)}
 
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function iconHTML(a){var L=esc(a.letter||a.name.charAt(0)); if(a.icon){return '<span style="position:relative;z-index:1">'+L+'</span><img src="'+esc(a.icon)+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2" onerror="this.remove()" alt="">'} return L;}
-function applySettings(){document.getElementById('storeName').textContent=settings.name;document.getElementById('storeTagline').textContent=settings.tagline;document.getElementById('heroTitle').innerHTML=settings.heroTitle;document.getElementById('heroDesc').textContent=settings.heroDesc;document.getElementById('supportEmailText').textContent=settings.email;document.getElementById('footerName').textContent=settings.name;document.getElementById('footerEmail').textContent=settings.email;var lb=document.getElementById('logoBox');if(settings.logo){lb.innerHTML='<img src="'+esc(settings.logo)+'" onerror="this.parentNode.innerHTML=\'🍎🧺\'">'}else{lb.innerHTML='🍎🧺'}}
-function renderApps(){var q=(document.getElementById('q').value||'').toLowerCase();var c=document.getElementById('cat').value;var list=apps.filter(function(a){return (!q|| (a.name+' '+a.desc+' '+a.cat).toLowerCase().indexOf(q)>-1) && (!c||a.cat===c)});document.getElementById('countText').textContent='Menampilkan '+list.length+' dari '+apps.length+' aplikasi';document.getElementById('appGrid').innerHTML=list.map(function(a){return '<div class="card"><div class="app-top"><div class="app-icon">'+iconHTML(a)+'</div><div><b>'+esc(a.name)+'</b><br><small>'+esc(a.cat)+'</small><br><span class="pill">'+esc(a.cat)+'</span></div></div><p>'+esc(a.desc)+'</p><a class="btn" href="'+esc(a.link)+'" target="_blank" rel="noopener">⬇️ Install / Situs Resmi</a></div>'}).join('')||'<p class="muted">Tidak ada aplikasi yang cocok.</p>'}
-function renderBlog(){document.getElementById('blogList').innerHTML=blogs.map(function(b){return '<div class="blog-card">'+(b.img?'<img src="'+esc(b.img)+'">':'')+'<h3 style="margin:0">'+esc(b.title)+'</h3><p class="small">'+esc(b.date||'')+'</p><p class="muted">'+esc(b.body)+'</p></div>'}).join('')||'<p class="muted">Belum ada artikel.</p>'}
-function showPage(p){['home','blog','about','privacy','contact','admin'].forEach(function(k){var el=document.getElementById('page-'+k);if(el)el.classList.toggle('hidden',k!==p)});document.querySelectorAll('[data-nav]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-nav')===p)});if(p==='blog')renderBlog();if(p==='admin')refreshAdmin();window.scrollTo({top:0,behavior:'smooth'})}
+function applySettings(){document.getElementById('storeName').textContent=settings.name;document.getElementById('storeTagline').textContent=settings.tagline;document.getElementById('heroTitle').innerHTML=settings.heroTitle;document.getElementById('heroDesc').textContent=settings.heroDesc;document.getElementById('supportEmailText').textContent=settings.email;document.getElementById('footerName').textContent=settings.name;document.getElementById('footerEmail').textContent=settings.email;var lb=document.getElementById('logoBox');if(settings.logo){lb.innerHTML='<img src="'+esc(settings.logo)+'" onerror="this.parentNode.innerHTML=\'\'">'}else{lb.innerHTML=''}}
+function renderApps(){var q=(document.getElementById('q').value||'').toLowerCase();var c=document.getElementById('cat').value;var list=apps.filter(function(a){return (!q|| (a.name+' '+a.desc+' '+a.cat).toLowerCase().indexOf(q)>-1) && (!c||a.cat===c)});document.getElementById('countText').textContent='Menampilkan '+list.length+' dari '+apps.length+' aplikasi';document.getElementById('appGrid').innerHTML=list.map(function(a){return '<div class="card"><div class="app-top"><div class="app-icon">'+iconHTML(a)+'</div><div><b>'+esc(a.name)+'</b><br><small>'+esc(a.cat)+'</small><br><span class="pill">'+esc(a.cat)+'</span></div></div><p>'+esc(a.desc)+'</p><a class="btn" href="'+esc(a.link)+'" target="_blank" rel="noopener">⬇ Install / Situs Resmi</a></div>'}).join('')||'<p class="muted">Tidak ada aplikasi yang cocok.</p>'}
+function renderBlog(){ renderBlogFiltered(); return; } function renderBlogOld(){document.getElementById('blogList').innerHTML=blogs.map(function(b){return '<div class="blog-card">'+(b.img?'<img src="'+esc(b.img)+'">':'')+'<h3 style="margin:0">'+esc(b.title)+'</h3><p class="small">'+esc(b.date||'')+'</p><p class="muted">'+esc(b.body)+'</p></div>'}).join('')||'<p class="muted">Belum ada artikel.</p>'}
+function showPage(p){['home','blog','about','privacy','contact','admin'].forEach(function(k){var el=document.getElementById('page-'+k);if(el)el.classList.toggle('hidden',k!==p)});document.querySelectorAll('[data-nav]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-nav')===p)});if(p==='blog')renderBlogFiltered();if(p==='admin')refreshAdmin();window.scrollTo({top:0,behavior:'smooth'})}
 function setTab(t){document.querySelectorAll('[data-tab]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-tab')===t)});['apps','blog','settings','accounts','backup','firebase'].forEach(function(k){document.getElementById('tab-'+k).classList.toggle('hidden',k!==t)});if(t==='blog')renderAdminBlog(); if(t==='firebase')fillFirebaseUI();if(t==='apps')renderAdminApps();if(t==='settings')fillSettings();if(t==='accounts')renderAdmins()}
 function refreshAdmin(){var isLogin=!!currentAdmin;document.getElementById('adminLoginBox').classList.toggle('hidden',isLogin);document.getElementById('adminPanel').classList.toggle('hidden',!isLogin);if(isLogin){document.getElementById('adminWho').textContent=currentAdmin;renderAdminApps();fillSettings();renderAdmins();}else{document.getElementById('loginHint').textContent=admins.length? 'Login dengan email admin yang terdaftar.' : 'Belum ada admin. Buat akun admin pertama di sini - akun ini hanya tersimpan di HP ini.';document.getElementById('loginTitle').textContent=admins.length?'Login Admin':'Buat Admin Pertama';}}
 function doLogin(){var e=document.getElementById('loginEmail').value.trim().toLowerCase();var p=document.getElementById('loginPass').value;var msg=document.getElementById('loginMsg');if(!e||!p){msg.textContent='Isi email & kata sandi.';return}if(!admins.length){if(p.length<6){msg.textContent='Kata sandi pertama minimal 6 karakter.';return}admins=[{email:e,password:p}];save(LS_ADMINS,admins);currentAdmin=e;sessionStorage.setItem('tensei_current',e);msg.textContent='Admin pertama dibuat. Login berhasil.';refreshAdmin();return}var f=admins.find(function(a){return a.email.toLowerCase()===e && a.password===p});if(!f){msg.textContent='Email atau kata sandi salah.';return}currentAdmin=e;sessionStorage.setItem('tensei_current',e);refreshAdmin()}
@@ -265,9 +158,9 @@ function saveApp(){var id=document.getElementById('editId').value||('app_'+Date.
 function resetAppForm(){document.getElementById('editId').value='';['fName','fDesc','fLink','fIcon'].forEach(function(id){document.getElementById(id).value=''});document.getElementById('fIconFile').value=''}
 function editApp(id){var a=apps.find(function(x){return x.id===id});if(!a)return;document.getElementById('editId').value=a.id;document.getElementById('fName').value=a.name;document.getElementById('fCat').value=a.cat;document.getElementById('fDesc').value=a.desc;document.getElementById('fLink').value=a.link;document.getElementById('fIcon').value=a.icon||'';setTab('apps');window.scrollTo({top:0,behavior:'smooth'})}
 function delApp(id){if(!confirm('Hapus aplikasi ini?'))return;apps=apps.filter(function(x){return x.id!==id});save(LS_APPS,apps);renderApps();renderAdminApps()}
-function renderAdminApps(){document.getElementById('adminAppList').innerHTML=apps.map(function(a){return '<div class="card2" style="display:flex;gap:12px;align-items:center"><div class="app-icon" style="width:48px;height:48px">'+iconHTML(a)+'</div><div style="flex:1"><b>'+esc(a.name)+'</b><br><span class="small">'+esc(a.cat)+' • '+esc(a.link)+'</span></div><button onclick="editApp(\''+a.id+'\')">✏️ Edit</button> <button onclick="delApp(\''+a.id+'\')">🗑️ Hapus</button></div>'}).join('')}
+function renderAdminApps(){document.getElementById('adminAppList').innerHTML=apps.map(function(a){return '<div class="card2" style="display:flex;gap:12px;align-items:center"><div class="app-icon" style="width:48px;height:48px">'+iconHTML(a)+'</div><div style="flex:1"><b>'+esc(a.name)+'</b><br><span class="small">'+esc(a.cat)+' • '+esc(a.link)+'</span></div><button onclick="editApp(\''+a.id+'\')"> Edit</button> <button onclick="delApp(\''+a.id+'\')"> Hapus</button></div>'}).join('')}
 function saveBlog(){var id=document.getElementById('editBlogId').value||('blog_'+Date.now());var b={id:id,title:document.getElementById('bTitle').value.trim(),body:document.getElementById('bBody').value.trim(),img:document.getElementById('bImg').value.trim(),date:new Date().toISOString().slice(0,10)};if(!b.title||!b.body){alert('Judul & isi wajib diisi');return}var i=blogs.findIndex(function(x){return x.id===id});if(i>-1)blogs[i]=b;else blogs.unshift(b);save(LS_BLOG,blogs);renderBlog();renderAdminBlog();document.getElementById('editBlogId').value='';document.getElementById('bTitle').value='';document.getElementById('bBody').value='';document.getElementById('bImg').value='';triggerAuto();alert('Artikel tersimpan & auto-backup jalan.')}
-function renderAdminBlog(){document.getElementById('adminBlogList').innerHTML=blogs.map(function(b){return '<div class="card2"><b>'+esc(b.title)+'</b><p class="small">'+esc(b.body.slice(0,120))+'</p><button onclick="editBlog(\''+b.id+'\')">✏️ Edit</button> <button onclick="delBlog(\''+b.id+'\')">🗑️ Hapus</button></div>'}).join('')}
+function renderAdminBlog(){document.getElementById('adminBlogList').innerHTML=blogs.map(function(b){return '<div class="card2"><b>'+esc(b.title)+'</b><p class="small">'+esc(b.body.slice(0,120))+'</p><button onclick="editBlog(\''+b.id+'\')"> Edit</button> <button onclick="delBlog(\''+b.id+'\')"> Hapus</button></div>'}).join('')}
 function editBlog(id){var b=blogs.find(function(x){return x.id===id});if(!b)return;document.getElementById('editBlogId').value=b.id;document.getElementById('bTitle').value=b.title;document.getElementById('bBody').value=b.body;document.getElementById('bImg').value=b.img||''}
 function delBlog(id){if(!confirm('Hapus artikel?'))return;blogs=blogs.filter(function(x){return x.id!==id});save(LS_BLOG,blogs);renderBlog();renderAdminBlog()}
 function fillSettings(){document.getElementById('sName').value=settings.name;document.getElementById('sTagline').value=settings.tagline;document.getElementById('sEmail').value=settings.email;document.getElementById('sHeroTitle').value=settings.heroTitle;document.getElementById('sHeroDesc').value=settings.heroDesc;document.getElementById('sLogo').value=settings.logo||''}
@@ -287,9 +180,29 @@ function restoreDefaultApps(){
   if(apps.length<12 && added===0){ apps=JSON.parse(JSON.stringify(DEFAULT_APPS)); added=12; }
   save(LS_APPS,apps); renderApps(); renderAdminApps();
   if(fbEnabled){ fbSaveToFirestore(); }
-  document.getElementById('restoreMsg').textContent='✅ Berhasil! Sekarang ada '+apps.length+' aplikasi. Cek beranda, harusnya sudah 12 lagi.';
+  document.getElementById('restoreMsg').textContent=' Berhasil! Sekarang ada '+apps.length+' aplikasi. Cek beranda, harusnya sudah 12 lagi.';
   triggerAuto();
 }
+
+function updateFavicon(){
+  var link=document.getElementById('siteFavicon'); if(!link) return;
+  if(settings.logo){ link.href=settings.logo; return; }
+  var svg=encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/><text x="32" y="42" font-family="Arial" font-size="32" font-weight="800" fill="white" text-anchor="middle">T</text></svg>');
+  link.href='data:image/svg+xml,'+svg;
+  var apple=document.getElementById('appleTouch'); if(apple) apple.href=link.href;
+}
+var _origApply = applySettings;
+applySettings = function(){ _origApply(); updateFavicon(); };
+function renderBlogFiltered(){
+  var q=(document.getElementById('blogSearch')?document.getElementById('blogSearch').value.toLowerCase():'');
+  var list=blogs.filter(function(b){ return !q || (b.title+' '+b.body).toLowerCase().indexOf(q)>-1; });
+  document.getElementById('blogList').innerHTML=list.map(function(b){return '<article class="blog-card">'+(b.img?'<img src="'+esc(b.img)+'" alt="">':'')+'<div style="padding:4px 2px"><span class="pill">'+esc(b.date||'')+' - Tensei Store</span><h3 style="margin:8px 0 6px">'+esc(b.title)+'</h3><p class="muted">'+esc(b.body)+'</p><a href="#" onclick="openBlog(\''+b.id+'\');return false" style="font-weight:700;color:#0066cc">Baca Selengkapnya</a></div></article>'}).join('')||'<p class="muted">Belum ada artikel.</p>';
+}
+function openBlog(id){ var b=blogs.find(function(x){return x.id===id}); if(!b) return; document.getElementById('blogDetailTitle').textContent=b.title; document.getElementById('blogDetailBody').textContent=b.body; document.getElementById('blogDetailDate').textContent=b.date||''; var img=document.getElementById('blogDetailImg'); if(b.img){img.src=b.img; img.style.display='block';} else img.style.display='none'; showPage('blogDetail'); }
+
+updateFavicon();
+function renderHomeBlog(){ var el=document.getElementById('homeBlogPreview'); if(!el) return; el.innerHTML=blogs.slice(0,3).map(function(b){return '<div class="blog-card"><div><span class="pill">'+esc(b.date||'')+'</span><h3 style="margin:8px 0 6px">'+esc(b.title)+'</h3><p class="muted">'+esc(b.body.slice(0,140))+'...</p><a href="#" onclick="openBlog(\''+b.id+'\');return false" style="font-weight:700">Baca</a></div></div>'}).join(''); } var _origRenderBlog2 = renderBlog; renderBlog = function(){ _origRenderBlog2(); renderHomeBlog(); };
+if(localStorage.getItem('tensei_cookie')==='yes'){var cb=document.getElementById('cookieBar'); if(cb) cb.style.display='none';}
 applySettings();renderApps();renderBlog();alert('Import berhasil.')}catch(err){alert('File JSON tidak valid.')}};r.readAsText(f)}
 
 // --- AUTO BACKUP ---
@@ -312,8 +225,8 @@ async function backupToGitHub(manual){
     var body={message:'Auto-backup Tensei Store '+new Date().toLocaleString('id-ID'),content:content,branch:ghSettings.branch||'main'}; if(sha) body.sha=sha;
     var res=await fetch(api,{method:'PUT',headers:headers,body:JSON.stringify(body)});
     if(!res.ok){var err=await res.text(); throw new Error('GitHub '+res.status+' - '+err.slice(0,200));}
-    if(msg) msg.textContent='✅ Backup ke GitHub berhasil! File backup.json di repo kamu sudah update.';
-  }catch(e){ if(msg) msg.textContent='❌ Gagal backup: '+e.message; console.log(e); }
+    if(msg) msg.textContent=' Backup ke GitHub berhasil! File backup.json di repo kamu sudah update.';
+  }catch(e){ if(msg) msg.textContent=' Gagal backup: '+e.message; console.log(e); }
 }
 async function backupToWebhook(){
   if(!ghSettings.webhook) return;
@@ -331,7 +244,7 @@ var LS_FB='tensei_firebase_config_v1';
 var fbConfig=load(LS_FB,null);
 var fbApp=null, fbDb=null, fbAuth=null, fbEnabled=false, fbUnsubs=[];
 function fillFirebaseUI(){try{document.getElementById('fbConfig').value=fbConfig?JSON.stringify(fbConfig,null,2):'';}catch(e){} updateFbStatus();}
-function updateFbStatus(){var el=document.getElementById('fbStatus'); if(!el) return; el.textContent = fbEnabled ? 'Status: ✅ Firebase AKTIF - Project: '+(fbConfig.projectId||'')+' - Data live dari Firestore untuk semua pengunjung.' : 'Status: ⚪ Belum aktif (mode localStorage) - Isi config di bawah untuk aktifkan live sync.';}
+function updateFbStatus(){var el=document.getElementById('fbStatus'); if(!el) return; el.textContent = fbEnabled ? 'Status:  Firebase AKTIF - Project: '+(fbConfig.projectId||'')+' - Data live dari Firestore untuk semua pengunjung.' : 'Status:  Belum aktif (mode localStorage) - Isi config di bawah untuk aktifkan live sync.';}
 function parseFirebaseConfig(raw){
   var s=raw.trim();
   // Buang baris import / const app / analytics / komentar
@@ -367,10 +280,10 @@ function initFirebase(){
     fbUnsubs.push(fbDb.collection('settings').doc('main').onSnapshot(function(doc){ if(doc.exists){ settings=doc.data(); save(LS_SET,settings); applySettings(); fillSettings(); } }));
     // Upload data lokal ke Firebase pertama kali kalau koleksi kosong
     setTimeout(syncLocalToFirebaseIfEmpty, 1200);
-    document.getElementById('fbMsg').textContent='✅ Tersambung ke Firebase! Edit sekarang langsung live.';
+    document.getElementById('fbMsg').textContent=' Tersambung ke Firebase! Edit sekarang langsung live.';
     // Cek auth yang masih login
     fbAuth.onAuthStateChanged(function(u){ if(u){ currentAdmin=u.email; sessionStorage.setItem('tensei_current',u.email); refreshAdmin(); } });
-  }catch(e){ fbEnabled=false; updateFbStatus(); document.getElementById('fbMsg').textContent='❌ Gagal sambung: '+e.message; }
+  }catch(e){ fbEnabled=false; updateFbStatus(); document.getElementById('fbMsg').textContent=' Gagal sambung: '+e.message; }
 }
 async function syncLocalToFirebaseIfEmpty(){
   if(!fbEnabled) return;
@@ -406,15 +319,15 @@ async function fbCreateAdmin(){
   var e=document.getElementById('fbEmail').value.trim(); var p=document.getElementById('fbPass').value;
   var m=document.getElementById('fbAuthMsg');
   if(!e||p.length<6){m.textContent='Email valid & password min 6.';return;}
-  try{ var cred=await fbAuth.createUserWithEmailAndPassword(e,p); m.textContent='✅ Admin Firebase dibuat: '+cred.user.email+' - Sekarang kamu sudah login.'; currentAdmin=e; sessionStorage.setItem('tensei_current',e); refreshAdmin(); }
-  catch(err){ m.textContent='❌ '+err.message+' (Kalau email sudah terdaftar, klik Login Pakai Firebase)'; }
+  try{ var cred=await fbAuth.createUserWithEmailAndPassword(e,p); m.textContent=' Admin Firebase dibuat: '+cred.user.email+' - Sekarang kamu sudah login.'; currentAdmin=e; sessionStorage.setItem('tensei_current',e); refreshAdmin(); }
+  catch(err){ m.textContent=' '+err.message+' (Kalau email sudah terdaftar, klik Login Pakai Firebase)'; }
 }
 async function fbLogin(){
   if(!fbEnabled){alert('Aktifkan Firebase dulu.');return;}
   var e=document.getElementById('fbEmail').value.trim(); var p=document.getElementById('fbPass').value;
   var m=document.getElementById('fbAuthMsg');
-  try{ var cred=await fbAuth.signInWithEmailAndPassword(e,p); m.textContent='✅ Login Firebase berhasil: '+cred.user.email; currentAdmin=e; sessionStorage.setItem('tensei_current',e); refreshAdmin(); }
-  catch(err){ m.textContent='❌ Login gagal: '+err.message; }
+  try{ var cred=await fbAuth.signInWithEmailAndPassword(e,p); m.textContent=' Login Firebase berhasil: '+cred.user.email; currentAdmin=e; sessionStorage.setItem('tensei_current',e); refreshAdmin(); }
+  catch(err){ m.textContent=' Login gagal: '+err.message; }
 }
 // Auto-init kalau sudah ada config tersimpan
 if(fbConfig){ setTimeout(function(){ try{fillFirebaseUI(); initFirebase();}catch(e){} }, 500); }
@@ -429,10 +342,31 @@ function restoreDefaultApps(){
   if(apps.length<12 && added===0){ apps=JSON.parse(JSON.stringify(DEFAULT_APPS)); added=12; }
   save(LS_APPS,apps); renderApps(); renderAdminApps();
   if(fbEnabled){ fbSaveToFirestore(); }
-  document.getElementById('restoreMsg').textContent='✅ Berhasil! Sekarang ada '+apps.length+' aplikasi. Cek beranda, harusnya sudah 12 lagi.';
+  document.getElementById('restoreMsg').textContent=' Berhasil! Sekarang ada '+apps.length+' aplikasi. Cek beranda, harusnya sudah 12 lagi.';
   triggerAuto();
 }
+
+function updateFavicon(){
+  var link=document.getElementById('siteFavicon'); if(!link) return;
+  if(settings.logo){ link.href=settings.logo; return; }
+  var svg=encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/><text x="32" y="42" font-family="Arial" font-size="32" font-weight="800" fill="white" text-anchor="middle">T</text></svg>');
+  link.href='data:image/svg+xml,'+svg;
+  var apple=document.getElementById('appleTouch'); if(apple) apple.href=link.href;
+}
+var _origApply = applySettings;
+applySettings = function(){ _origApply(); updateFavicon(); };
+function renderBlogFiltered(){
+  var q=(document.getElementById('blogSearch')?document.getElementById('blogSearch').value.toLowerCase():'');
+  var list=blogs.filter(function(b){ return !q || (b.title+' '+b.body).toLowerCase().indexOf(q)>-1; });
+  document.getElementById('blogList').innerHTML=list.map(function(b){return '<article class="blog-card">'+(b.img?'<img src="'+esc(b.img)+'" alt="">':'')+'<div style="padding:4px 2px"><span class="pill">'+esc(b.date||'')+' - Tensei Store</span><h3 style="margin:8px 0 6px">'+esc(b.title)+'</h3><p class="muted">'+esc(b.body)+'</p><a href="#" onclick="openBlog(\''+b.id+'\');return false" style="font-weight:700;color:#0066cc">Baca Selengkapnya</a></div></article>'}).join('')||'<p class="muted">Belum ada artikel.</p>';
+}
+function openBlog(id){ var b=blogs.find(function(x){return x.id===id}); if(!b) return; document.getElementById('blogDetailTitle').textContent=b.title; document.getElementById('blogDetailBody').textContent=b.body; document.getElementById('blogDetailDate').textContent=b.date||''; var img=document.getElementById('blogDetailImg'); if(b.img){img.src=b.img; img.style.display='block';} else img.style.display='none'; showPage('blogDetail'); }
+
+updateFavicon();
+function renderHomeBlog(){ var el=document.getElementById('homeBlogPreview'); if(!el) return; el.innerHTML=blogs.slice(0,3).map(function(b){return '<div class="blog-card"><div><span class="pill">'+esc(b.date||'')+'</span><h3 style="margin:8px 0 6px">'+esc(b.title)+'</h3><p class="muted">'+esc(b.body.slice(0,140))+'...</p><a href="#" onclick="openBlog(\''+b.id+'\');return false" style="font-weight:700">Baca</a></div></div>'}).join(''); } var _origRenderBlog2 = renderBlog; renderBlog = function(){ _origRenderBlog2(); renderHomeBlog(); };
+if(localStorage.getItem('tensei_cookie')==='yes'){var cb=document.getElementById('cookieBar'); if(cb) cb.style.display='none';}
 applySettings();renderApps();renderBlog();refreshAdmin();fillGH();fillFirebaseUI();
+
 
 </script>
 </body>
